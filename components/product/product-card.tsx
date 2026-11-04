@@ -50,6 +50,7 @@ interface ProductCardProps {
   promotionPrice?: number | string | null
   promotionStart?: string | null
   promotionEnd?: string | null
+  whatsappNumber?: string | null
 }
 
 // ============================================
@@ -74,6 +75,7 @@ export default function ProductCard({
   promotionPrice = null,
   promotionStart = null,
   promotionEnd = null,
+  whatsappNumber,
 }: ProductCardProps) {
   const [isWishlisted, setIsWishlisted] = useState(false)
   const [isAddingToCart, setIsAddingToCart] = useState(false)
@@ -160,13 +162,15 @@ export default function ProductCard({
   }
 
   const handleWhatsAppOrder = (e: React.MouseEvent) => {
-    e.preventDefault()
-    e.stopPropagation()
-    const message = buildProductOrderMessage(name, effectivePrice, null, 1, slug)
-    const url = buildWhatsAppUrl(message)
-    window.open(url, '_blank')
-  }
+  e.preventDefault()
+  e.stopPropagation()
 
+  const message = buildProductOrderMessage(name, effectivePrice, null, 1, slug)
+  
+  // 👇 PASS the number here
+  const url = buildWhatsAppUrl(message, whatsappNumber) 
+  window.open(url, '_blank')
+}
   const handleWishlist = async (e: React.MouseEvent) => {
     e.preventDefault()
     e.stopPropagation()

@@ -33,6 +33,9 @@ export default async function HomePage() {
   const supabase = await createClient()
   const now = new Date().toISOString()
 
+  const { data: settings } = await supabase.from('settings').select('company_whatsapp').single()
+  const whatsappNumber = settings?.company_whatsapp || VITRINE_WHATSAPP
+
   const [
     featuredProductsResult,
     newProductsResult,
@@ -130,6 +133,7 @@ export default async function HomePage() {
       promotionPrice={product.promotion_price}
       promotionStart={product.promotion_start}
       promotionEnd={product.promotion_end}
+      whatsappNumber={whatsappNumber}
     />
   )
 
@@ -318,7 +322,7 @@ export default async function HomePage() {
                   Contactez-nous sur WhatsApp pour découvrir nos produits et passer votre commande.
                 </p>
               </div>
-              <a href={`https://wa.me/${VITRINE_WHATSAPP.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50">
+              <a href={`https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50">
                 <MessageCircle size={18} className="mr-2" />
                 Commander sur WhatsApp
               </a>

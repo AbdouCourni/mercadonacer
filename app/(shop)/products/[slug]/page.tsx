@@ -13,6 +13,8 @@ import ProductReviews from '@/components/product/product-reviews'
 import { ChevronRight, Home } from 'lucide-react'
 export const dynamic = 'force-dynamic'
 import type { Metadata } from 'next'
+import ShareButton from '@/components/product/share-button'
+
 
 
 
@@ -150,6 +152,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 mb-10">
         {/* Left: Gallery - Reduced max height */}
         <div className="space-y-4">
+           <div className="flex justify-end mb-2">
+            <ShareButton 
+              productName={product.name} 
+              productSlug={product.slug} 
+              price={Number(product.price)} 
+            />
+          </div>
           <ProductGallery 
             images={product.images || ['/images/placeholder.jpg']} 
             name={product.name}

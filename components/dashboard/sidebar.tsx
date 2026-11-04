@@ -33,6 +33,7 @@ const navItems = [
   { name: 'Bannière d\'accueil', href: '/admin/hero-slides', icon: Image, roles: ['superadmin', 'admin', 'manager'] },
   { name: 'Promotions', href: '/admin/promotions', icon: Tag, roles: ['superadmin', 'admin', 'manager'] },
   { name: 'Produits en vedette', href: '/admin/featured', icon: Star, roles: ['superadmin', 'admin', 'manager'] },
+ 
 ]
 
 export function DashboardSidebar({ userRole, userName }: SidebarProps) {

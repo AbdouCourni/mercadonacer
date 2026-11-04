@@ -30,9 +30,10 @@ function getSiteUrl(): string {
  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://nacermarket.com'
   return siteUrl.replace(/\/$/, '') // Remove trailing slash if present
 }
-
-export function buildWhatsAppUrl(message: string): string {
-  const cleanPhone = VITRINE_WHATSAPP.replace(/[^0-9]/g, '')
+export function buildWhatsAppUrl(message: string, phone?: string | null): string {
+  // Use the provided phone (from DB) or fall back to the hardcoded default
+  const activePhone = phone || VITRINE_WHATSAPP
+  const cleanPhone = activePhone.replace(/[^0-9]/g, '')
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`
 }
 

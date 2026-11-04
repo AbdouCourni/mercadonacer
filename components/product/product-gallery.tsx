@@ -13,9 +13,11 @@ import { getOptimizedImage } from '@/lib/cloudinary'
 interface ProductGalleryProps {
   images: string[]
   name: string
+    shareButton?: React.ReactNode 
+
 }
 
-export default function ProductGallery({ images, name }: ProductGalleryProps) {
+export default function ProductGallery({ images, name,shareButton }: ProductGalleryProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
   const [zoom, setZoom] = useState(1)
@@ -167,6 +169,11 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
         >
+            {shareButton && (
+          <div className="absolute left-4 top-4 z-20">
+            {shareButton}
+          </div>
+        )}
           <Image
             src={mainImageUrl}
             alt={name}

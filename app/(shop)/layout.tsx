@@ -4,6 +4,8 @@
 
 import Header from '@/components/layout/header'
 import Footer from '@/components/layout/footer'
+import InstallPWA from '@/components/layout/install-pwa'
+
 
 export default function ShopLayout({
   children,
@@ -15,6 +17,7 @@ export default function ShopLayout({
       <Header />
       <main className="flex-1 pt-[72px] md:pt-[88px] lg:pt-[130px]">
         {children}
+        <InstallPWA />
       </main>
       <Footer />
     </div>

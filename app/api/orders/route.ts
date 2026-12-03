@@ -23,8 +23,7 @@ export async function POST(request: NextRequest) {
     
     const user = await getServerUser()
 
-    console.log('👤 User from auth:', user?.id)
-    console.log('👤 User email:', user?.email)
+ 
 
     // Validate required fields
     if (!body.items || body.items.length === 0) {

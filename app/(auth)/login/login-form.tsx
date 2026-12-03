@@ -45,29 +45,35 @@ export default function LoginForm() {
   setLoading(true)
 
   try {
-    await signIn(email, password)
+      await signIn(email, password)
 
-    // In vitrine mode, only allow users with roles
-    if (isVitrineMode()) {
-      const user = await getUser()
-      if (!user) throw new Error('Utilisateur non trouvé')
+      // 👇 Add a small delay to ensure cookies are set by the browser
+      await new Promise(resolve => setTimeout(resolve, 500))
 
-      // Check if user has any role
-      const roleRes = await fetch('/api/user/role')
-      const roleData = await roleRes.json()
+      if (isVitrineMode()) {
+        const user = await getUser()
+        if (!user) throw new Error('Utilisateur non trouvé')
 
-      if (!roleData.role || roleData.role === 'user' || roleData.role === 'client') {
-        // Not an admin — sign out and show message
-        await signOut()
-        setError('Accès réservé à l\'administration. Contactez-nous pour commander.')
-        setLoading(false)
+        const roleRes = await fetch('/api/user/role', { cache: 'no-store' })
+        
+        if (!roleRes.ok) {
+          throw new Error('Impossible de vérifier les permissions')
+        }
+        
+        const roleData = await roleRes.json()
+
+        // Check if role is valid for admin
+        if (!roleData.role || ['user', 'client'].includes(roleData.role)) {
+          await signOut()
+          setError('Accès réservé à l\'administration. Contactez-nous pour commander.')
+          setLoading(false)
+          return
+        }
+
+        // User is admin — proceed
+        router.push('/admin')
         return
       }
-
-      // User is admin — proceed
-      router.push('/admin')
-      return
-    }
 
     // Commerce mode — normal flow
     const user = await getUser()

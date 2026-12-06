@@ -115,7 +115,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   // Get related products (same category)
   const { products: relatedProducts } = await getProducts({
     category: product.category_id,
-    limit: 4,
+    limit: 5,
   })
 
   // Filter out current product from related
@@ -208,12 +208,21 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
       )}
 
-      {/* Related Products */}
+           {/* Related Products */}
       {filteredRelated.length > 0 && (
         <div className="mb-10">
-          <h2 className="text-xl md:text-2xl font-bold text-text-primary mb-4">
-            Produits similaires
-          </h2>
+          {/* Header with Title and "See All" Button */}
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-xl md:text-2xl font-bold text-text-primary">
+              Produits similaires
+            </h2>
+            <Link 
+               href={`/categories/${product.categories?.slug}`}
+              className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:text-emerald-900"
+            >
+              Voir tout <ChevronRight size={16} />
+            </Link>
+          </div>
           <RelatedProducts products={filteredRelated} />
         </div>
       )}

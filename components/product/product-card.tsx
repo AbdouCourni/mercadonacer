@@ -16,7 +16,6 @@ import Image from 'next/image'
 import {
   ShoppingCart,
   Heart,
-  Star,
   CheckCircle,
   Loader2,
   MessageCircle,
@@ -273,14 +272,7 @@ export default function ProductCard({
           </h3>
         </Link>
 
-        {/* Rating inline: stars + number + (count) */}
-        <div className="mt-1.5 flex items-center gap-1 text-[11px] text-gray-500">
-          <Star size={12} className="fill-amber-400 text-amber-400" />
-          <span className="font-semibold text-gray-700">
-            {ratingNum > 0 ? ratingNum.toFixed(1) : '—'}
-          </span>
-          {reviewsCount > 0 && <span>({reviewsCount})</span>}
-        </div>
+      
 
         {/* Price row */}
         <div className="mt-1.5 flex flex-wrap items-baseline gap-2">
